@@ -1,0 +1,12 @@
+<section class="panel-card form-panel" aria-label="Formulario de cursos">
+  <div class="form-heading mb-4"><div class="eyebrow">GESTIÓN ACADÉMICA</div><h2 class="panel-heading mb-1">{{ cursoEditar ? 'Editar curso' : 'Nuevo curso' }}</h2><p class="small text-muted mb-0">Completa los datos para {{ cursoEditar ? 'actualizar' : 'registrar' }} un curso.</p></div>
+  <form (ngSubmit)="enviar()" #formCurso="ngForm">
+    <div class="mb-3"><label for="nombre" class="form-label">Nombre del curso <span class="text-danger">*</span></label><input class="form-control" id="nombre" name="nombre" type="text" [(ngModel)]="nombre" minlength="3" required placeholder="Ej. Conducción nocturna"></div>
+    <div class="mb-3"><label for="docente" class="form-label">Docente / instructor <span class="text-danger">*</span></label><input class="form-control" id="docente" name="docente" type="text" [(ngModel)]="docente" minlength="3" required placeholder="Ej. Gabriela Paredes"></div>
+    <div class="mb-4"><label for="activo" class="form-label">Estado del curso</label><select class="form-select" id="activo" name="activo" [(ngModel)]="activo"><option [ngValue]="true">Activo · Disponible</option><option [ngValue]="false">Inactivo · No disponible</option></select></div>
+    <div class="alert alert-danger py-2 small" role="alert" *ngIf="error">{{ error }}</div>
+    <button type="submit" class="btn btn-accent w-100" [disabled]="formCurso.invalid">{{ cursoEditar ? 'Guardar cambios' : '+ Registrar curso' }}</button>
+    <button *ngIf="cursoEditar" type="button" class="btn btn-link text-muted w-100 mt-2" (click)="cancelar.emit()">Cancelar edición</button>
+  </form>
+  <div class="form-footnote mt-4"><span aria-hidden="true">ⓘ</span> Los datos del frontend se mantienen en memoria mientras la página está abierta.</div>
+</section>

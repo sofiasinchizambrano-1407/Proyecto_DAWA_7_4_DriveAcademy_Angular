@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "DriveAcademy - CRUD de cursos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5077"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - GET todos los cursos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cursos"
+      }
+    },
+    {
+      "name": "02 - GET curso por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cursos/1"
+      }
+    },
+    {
+      "name": "03 - POST crear curso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Conducción nocturna\",\n  \"docente\": \"Gabriela Paredes\",\n  \"activo\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/cursos"
+      }
+    },
+    {
+      "name": "04 - PUT actualizar curso 4",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Conducción nocturna avanzada\",\n  \"docente\": \"Gabriela Paredes\",\n  \"activo\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/cursos/4"
+      }
+    },
+    {
+      "name": "05 - DELETE curso 4",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/cursos/4"
+      }
+    }
+  ]
+}
