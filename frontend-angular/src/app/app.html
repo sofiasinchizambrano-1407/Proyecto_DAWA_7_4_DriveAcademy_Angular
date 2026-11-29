@@ -1,0 +1,35 @@
+<app-encabezado></app-encabezado>
+<main class="container-fluid app-container px-3 px-md-5">
+  <section class="hero mt-4 mt-lg-5 mb-4 mb-lg-5">
+    <div class="hero-content"><div class="hero-kicker">PLATAFORMA ACADÉMICA / PRIMER PARCIAL</div><h1>Gestiona cada curso.<br><em>Impulsa cada camino.</em></h1><p class="hero-description">Organiza los programas de conducción, registra instructores y controla la disponibilidad desde un solo lugar.</p><div class="d-flex flex-wrap gap-2"><a class="btn btn-accent" href="#gestion">Administrar cursos <span aria-hidden="true">↗</span></a><button class="btn btn-hero-outline" type="button" (click)="mostrarModulos = !mostrarModulos">{{ mostrarModulos ? 'Ocultar módulos' : 'Explorar módulos' }}</button></div></div>
+    <div class="hero-decor" aria-hidden="true"><div class="road road-one"></div><div class="road road-two"></div><div class="hero-badge">01 <small>DRIVE / LEARN</small></div></div>
+  </section>
+  <section class="row g-3 mb-4 mb-lg-5" aria-label="Estadísticas">
+    <div class="col-md-4"><div class="metric-card"><div class="metric-label">CURSOS REGISTRADOS <span>↗</span></div><div class="metric-value">{{ cursos.length | number:'2.0' }}</div><div class="metric-foot">Total en el directorio</div></div></div>
+    <div class="col-md-4"><div class="metric-card"><div class="metric-label">CURSOS ACTIVOS <span class="metric-green">●</span></div><div class="metric-value">{{ activos | number:'2.0' }}</div><div class="metric-foot">Disponibles para estudiantes</div></div></div>
+    <div class="col-md-4"><div class="metric-card"><div class="metric-label">CURSOS INACTIVOS <span class="metric-orange">●</span></div><div class="metric-value">{{ inactivos | number:'2.0' }}</div><div class="metric-foot">Pendientes de habilitación</div></div></div>
+  </section>
+  <section *ngIf="mostrarModulos" class="module-section mb-4 mb-lg-5" aria-label="Módulos demostrativos"><div class="d-flex justify-content-between align-items-end mb-3"><div><div class="eyebrow">RUTA FORMATIVA</div><h2 class="panel-heading">Módulos de aprendizaje</h2></div><span class="text-muted small">Contenido informativo de ejemplo</span></div><div class="row g-3"><div class="col-md-6 col-xl-3" *ngFor="let m of modulos; let i=index"><div class="module-card"><div class="module-number">0{{ i + 1 }}</div><div class="module-label">{{ m.etiqueta }} · {{ m.duracion }}</div><h3>{{ m.titulo }}</h3><p>{{ m.descripcion }}</p></div></div></div></section>
+  <section id="gestion" class="mb-4"><div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4"><div><div class="eyebrow">ADMINISTRACIÓN</div><h2 class="section-heading">Control de cursos<span>.</span></h2><p class="text-muted mb-0">Crea, consulta, edita y elimina cursos de la escuela de manejo.</p></div><span class="subtle-tag">CRUD · Angular</span></div>
+    <div *ngIf="aviso" class="alert alert-success d-flex justify-content-between align-items-center" role="status">{{ aviso }} <button class="btn-close" type="button" aria-label="Cerrar aviso" (click)="aviso = ''"></button></div>
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <app-lista-cursos
+          [cursos]="cursos"
+          (editar)="editarCurso($event); formulario.focus()"
+          (eliminar)="eliminarCurso($event)">
+        </app-lista-cursos>
+      </div>
+      <div class="col-lg-4">
+        <div #formulario tabindex="-1" role="group" aria-labelledby="titulo-formulario">
+          <app-formulario-curso
+            [cursoEditar]="cursoEditar"
+            (guardar)="guardarCurso($event)"
+            (cancelar)="cancelarEdicion()">
+          </app-formulario-curso>
+        </div>
+      </div>
+    </div>
+  </section>
+  <app-pie></app-pie>
+</main>

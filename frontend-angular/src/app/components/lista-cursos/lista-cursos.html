@@ -1,0 +1,21 @@
+<section class="panel-card mb-4" aria-label="Listado de cursos">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div><h2 class="panel-heading mb-1">Directorio de cursos</h2><p class="mb-0 text-muted small">Administra los programas de conducción y sus instructores.</p></div>
+    <div class="search-field"><span aria-hidden="true">⌕</span><input class="form-control" name="filtro" [(ngModel)]="filtro" placeholder="Buscar curso o docente" aria-label="Buscar cursos"></div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle course-table mb-0">
+      <thead><tr><th>ID</th><th>CURSO</th><th>DOCENTE</th><th>ESTADO</th><th class="text-end">ACCIONES</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let curso of filtrados">
+          <td class="text-muted">#{{ curso.id }}</td>
+          <td><strong>{{ curso.nombre }}</strong></td>
+          <td>{{ curso.docente }}</td>
+          <td><span class="status-pill" [class.inactive]="!curso.activo"><span class="status-dot"></span>{{ curso.activo ? 'Activo' : 'Inactivo' }}</span></td>
+          <td class="text-end actions-cell"><button type="button" class="btn btn-sm btn-outline-secondary me-2" (click)="editar.emit(curso)">Editar</button><button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar.emit(curso)">Eliminar</button></td>
+        </tr>
+        <tr *ngIf="filtrados.length === 0"><td colspan="5" class="text-center text-muted py-5">No se encontraron cursos con ese criterio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
